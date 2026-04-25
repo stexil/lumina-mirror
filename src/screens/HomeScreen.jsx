@@ -1,6 +1,7 @@
 import ClockWidget from '../components/ClockWidget.jsx';
+import ConnectionWidget from '../components/ConnectionWidget.jsx';
 
-export default function HomeScreen({ weather, tasks }) {
+export default function HomeScreen({ weather, tasks, connection, onNavigate }) {
   const nextTasks = tasks.filter((task) => !task.completed).slice(0, 2);
 
   return (
@@ -42,6 +43,12 @@ export default function HomeScreen({ weather, tasks }) {
             ))}
           </div>
         </section>
+
+        {connection && (
+          <section>
+            <ConnectionWidget connection={connection} onNavigate={onNavigate} />
+          </section>
+        )}
       </div>
     </section>
   );

@@ -62,6 +62,15 @@ export const tasks = [
   },
 ];
 
+// Replace imageUrl and message here during development, or swap for a backend API response later.
+// Backend shape: { imageUrl: string, message: string, date: string }
+export const connection = {
+  senderName: 'Steven',
+  imageUrl: 'https://picsum.photos/seed/lumina-connection/400/400',
+  message: 'Thinking of you today. You\'re doing amazing.',
+  date: '2026-04-25',
+};
+
 export const statuses = [
   {
     id: 'wifi',

@@ -3,9 +3,10 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import PresenceToggleDevTool from './components/PresenceToggleDevTool.jsx';
 import ScreenNavigator from './components/ScreenNavigator.jsx';
 import ClockWidget from './components/ClockWidget.jsx';
-import { briefing, events, tasks as initialTasks, weather } from './data/mockData.js';
+import { briefing, connection, events, tasks as initialTasks, weather } from './data/mockData.js';
 import BriefingScreen from './screens/BriefingScreen.jsx';
 import CalendarScreen from './screens/CalendarScreen.jsx';
+import ConnectionScreen from './screens/ConnectionScreen.jsx';
 import HomeScreen from './screens/HomeScreen.jsx';
 import TasksScreen from './screens/TasksScreen.jsx';
 import WeatherScreen from './screens/WeatherScreen.jsx';
@@ -16,6 +17,7 @@ const screens = [
   { id: 'tasks', label: 'Tasks' },
   { id: 'calendar', label: 'Calendar' },
   { id: 'briefing', label: 'Briefing' },
+  { id: 'connection', label: 'Connection' },
 ];
 
 const screenTransition = {
@@ -117,8 +119,6 @@ export default function App() {
   }, [moveScreen, presenceDetected, showScreen, togglePresence]);
 
   const activeScreen = useMemo(() => {
-    const commonProps = { weather, tasks, events, briefing };
-
     switch (activeScreenId) {
       case 'weather':
         return <WeatherScreen weather={weather} />;
@@ -128,11 +128,13 @@ export default function App() {
         return <CalendarScreen events={events} />;
       case 'briefing':
         return <BriefingScreen briefing={briefing} />;
+      case 'connection':
+        return <ConnectionScreen connection={connection} />;
       case 'home':
       default:
-        return <HomeScreen {...commonProps} />;
+        return <HomeScreen weather={weather} tasks={tasks} events={events} briefing={briefing} connection={connection} onNavigate={showScreen} />;
     }
-  }, [activeScreenId, addTask, presenceDetected, tasks]);
+  }, [activeScreenId, addTask, presenceDetected, showScreen, tasks]);
 
   return (
     <main className="relative h-screen w-screen overflow-hidden bg-mirror-black bg-radial-fade text-white">
